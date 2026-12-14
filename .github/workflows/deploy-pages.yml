@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p _site
           shopt -s extglob dotglob
-          cp -r !(.git|.github|.claude|_site|CLAUDE.md) _site/
+          cp -r !(.git|.github|.claude|_site|CLAUDE.md|DGI-DATA-REGISTER.md) _site/
 
       - uses: actions/setup-node@v4
         with:
