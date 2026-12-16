@@ -3163,6 +3163,10 @@
           "value": "70 (Ra)"
         },
         {
+          "label": "ULOR",
+          "value": "0%"
+        },
+        {
           "label": "Ingress protection",
           "value": "IP66 (light engine & gear compartment)"
         },
@@ -4602,6 +4606,10 @@
         {
           "label": "CRI",
           "value": "70 (Ra)"
+        },
+        {
+          "label": "ULOR",
+          "value": "0%"
         },
         {
           "label": "Ingress protection",
