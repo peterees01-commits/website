@@ -10263,7 +10263,7 @@
         },
         {
           "label": "ULOR",
-          "value": ""
+          "value": "2.5% – 5.7% (varies by mounting/shield configuration — computed from the supplied IES photometry; lowest with the down-oriented standard optic, highest with the suspended-mount light-shield configuration)"
         },
         {
           "label": "Ingress protection",
@@ -10472,7 +10472,7 @@
         },
         {
           "label": "ULOR",
-          "value": ""
+          "value": "~0.1% (consistent across the Asymmetric and Symmetric optics and all four sizes — computed from the supplied IES photometry)"
         },
         {
           "label": "Ingress protection",
