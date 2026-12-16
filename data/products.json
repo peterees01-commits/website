@@ -6874,6 +6874,10 @@
         {
           "label": "Smart controls",
           "value": "Daylight, presence and time-based operation"
+        },
+        {
+          "label": "Warranty",
+          "value": "5 years"
         }
       ],
       "dimensions": {
