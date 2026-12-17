@@ -50,13 +50,27 @@
   function dgiPct(cell) { return Math.round((cell.dgi / cell.limit) * 1000) / 10; }
   function dgiRamp(pct) { return pct > 95 ? "crit" : pct > 85 ? "warn" : "good"; }
 
+  // p.dgiVariants is usually one flat array (every generation of a product
+  // means the same thing by "standard"/"glass"). Where it doesn't — a
+  // different module generation can use a different lens material with
+  // different IK implications — p.dgiVariants is a {generationKey: [...]}
+  // object instead, resolved against whichever generation is selected.
+  function resolveVariants(variantsConfig, gen) {
+    if (!variantsConfig) return null;
+    return Array.isArray(variantsConfig) ? variantsConfig : (variantsConfig[gen] || []);
+  }
+
   function dgiComplianceBlock(p) {
-    var optics = (p.distributions || []).filter(function (d) { return d.dgi; });
-    if (!optics.length) return "";
+    var allOptics = (p.distributions || []).filter(function (d) { return d.dgi; });
+    if (!allOptics.length) return "";
     var mutedColor = p.backlightControl ? "var(--text-muted-on-dark)" : "var(--text-muted)";
     var sizeVariants = p.dgiSizeVariants;
-    var variants = p.dgiVariants;
+    var variantsConfig = p.dgiVariants;
     var ledVariants = p.dgiLedVariants;
+    var genVariants = p.dgiGenerationVariants;
+    var defaultGen = genVariants ? genVariants[0].key : null;
+    var variants = resolveVariants(variantsConfig, defaultGen);
+    var optics = allOptics.filter(function (d) { return !genVariants || d.generation === defaultGen; });
     var cats = dgiCats(p);
     return (
       '<div class="dgi-block" data-dgi-widget>' +
@@ -64,6 +78,12 @@
         '<h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-2)">AS/NZS 1158.3.1 -<br>DGI Compliance</h2>' +
         '<p style="color:' + mutedColor + ';font-size:var(--text-xs);margin-bottom:var(--space-4);max-width:56ch">How close this optic sits to its Table 3.9 glare-index limit, at the highest wattage that still passes. Table 3.9 sets no DGI limit for PA/PE/PC area lighting' + (p.dgiPaCategory ? " — included here as a Table 3.8 reference only" : "") + '.</p>' +
         '<div class="dgi-controls">' +
+          (genVariants ?
+            '<label class="visually-hidden" for="dgi-gen-select">Generation</label>' +
+            '<select class="dgi-select" id="dgi-gen-select" data-dgi-gen>' +
+              genVariants.map(function (v) { return '<option value="' + esc(v.key) + '">' + esc(v.label) + '</option>'; }).join("") +
+            '</select>' : ""
+          ) +
           '<label class="visually-hidden" for="dgi-optic-select">Optic / distribution</label>' +
           '<select class="dgi-select" id="dgi-optic-select" data-dgi-optic>' +
             optics.map(function (d) { return '<option value="' + esc(d.code) + '">' + esc(d.code) + ' — ' + esc(d.name) + '</option>'; }).join("") +
@@ -102,17 +122,48 @@
   function initDgiWidget(root, p) {
     var block = root.querySelector("[data-dgi-widget]");
     if (!block) return;
-    var optics = p.distributions.filter(function (d) { return d.dgi; });
+    var allOptics = p.distributions.filter(function (d) { return d.dgi; });
     var sizeVariants = p.dgiSizeVariants;
-    var variants = p.dgiVariants;
-    var ledVariants = p.dgiLedVariants;
+    var variantsConfig = p.dgiVariants;
+    var ledVariantsConfig = p.dgiLedVariants;
+    var genVariants = p.dgiGenerationVariants;
     var cats = dgiCats(p);
 
+    function currentVariants() {
+      return resolveVariants(variantsConfig, genVariants ? genSel.value : null) || [];
+    }
+
+    // Like dgiVariants, whether an optic's dgi object even has an LED/driver
+    // layer to pick from is generation-dependent (S-Line Gen 2 nests
+    // standard/.HE above the lens layer; Gen 1 doesn't nest one at all) —
+    // an empty array here means "no such layer", not just "nothing to show".
+    function currentLedVariants() {
+      return resolveVariants(ledVariantsConfig, genVariants ? genSel.value : null) || [];
+    }
+
+    var genSel = block.querySelector("[data-dgi-gen]");
     var opticSel = block.querySelector("[data-dgi-optic]");
     var sizeSel = block.querySelector("[data-dgi-size]");
     var ledSel = block.querySelector("[data-dgi-led]");
     var variantSel = block.querySelector("[data-dgi-variant]");
     var catSel = block.querySelector("[data-dgi-cat]");
+
+    // When a product carries more than one generation of a module (a
+    // different LED/module family sold under the same optic names, e.g.
+    // R-Line/S-Line Gen 1 vs Gen 2), each distributions entry is tagged
+    // with a `generation` field rather than nested inside dgi — two
+    // different physical optics both called ".AY" can't share one object.
+    function currentOptics() {
+      return genVariants ? allOptics.filter(function (d) { return d.generation === genSel.value; }) : allOptics;
+    }
+
+    function updateOpticOptions() {
+      if (!genSel) return;
+      var opts = currentOptics();
+      var prevVal = opticSel.value;
+      opticSel.innerHTML = opts.map(function (d) { return '<option value="' + esc(d.code) + '">' + esc(d.code) + ' — ' + esc(d.name) + '</option>'; }).join("");
+      if (opts.some(function (d) { return d.code === prevVal; })) opticSel.value = prevVal;
+    }
     var nameEl = block.querySelector("[data-dgi-name]");
     var wattEl = block.querySelector("[data-dgi-watt]");
     var pctEl = block.querySelector("[data-dgi-pct]");
@@ -133,23 +184,49 @@
     // each time the optic changes, rather than listing every spec globally.
     function updateLedOptions() {
       if (!ledSel) return;
-      var optic = optics.find(function (d) { return d.code === opticSel.value; });
+      var variants = currentLedVariants();
+      if (!variants.length) {
+        ledSel.innerHTML = "";
+        ledSel.style.display = "none";
+        return;
+      }
+      var optic = currentOptics().find(function (d) { return d.code === opticSel.value; });
       var sizeData = sizeVariants ? optic.dgi[sizeSel.value] : optic.dgi;
       var keys = Object.keys(sizeData);
       var prevVal = ledSel.value;
       ledSel.innerHTML = keys.map(function (k) {
-        var v = ledVariants.find(function (lv) { return lv.key === k; });
+        var v = variants.find(function (lv) { return lv.key === k; });
         return '<option value="' + esc(k) + '">' + esc(v ? v.label : k) + '</option>';
       }).join("");
       ledSel.style.display = keys.length > 1 ? "" : "none";
       if (keys.indexOf(prevVal) !== -1) ledSel.value = prevVal;
     }
 
-    function render() {
-      var optic = optics.find(function (d) { return d.code === opticSel.value; });
+    // Likewise, which lens/cover options (e.g. Standard vs tempered-glass
+    // .G) exist varies per optic — Gen 1's AY2/FW/HA optics, for instance,
+    // only have "No Glass" photometry supplied, not every variant p.dgiVariants
+    // lists globally. Rebuilt the same way updateLedOptions() rebuilds ledSel.
+    function updateVariantOptions() {
+      if (!variantSel) return;
+      var optic = currentOptics().find(function (d) { return d.code === opticSel.value; });
       var sizeData = sizeVariants ? optic.dgi[sizeSel.value] : optic.dgi;
-      var ledData = ledVariants ? sizeData[ledSel.value] : sizeData;
-      var data = variants ? ledData[variantSel.value] : ledData;
+      var ledData = currentLedVariants().length ? sizeData[ledSel.value] : sizeData;
+      var keys = Object.keys(ledData);
+      var variants = currentVariants();
+      var prevVal = variantSel.value;
+      variantSel.innerHTML = keys.map(function (k) {
+        var v = variants.find(function (vv) { return vv.key === k; });
+        return '<option value="' + esc(k) + '">' + esc(v ? v.label : k) + '</option>';
+      }).join("");
+      variantSel.style.display = keys.length > 1 ? "" : "none";
+      if (keys.indexOf(prevVal) !== -1) variantSel.value = prevVal;
+    }
+
+    function render() {
+      var optic = currentOptics().find(function (d) { return d.code === opticSel.value; });
+      var sizeData = sizeVariants ? optic.dgi[sizeSel.value] : optic.dgi;
+      var ledData = currentLedVariants().length ? sizeData[ledSel.value] : sizeData;
+      var data = variantsConfig ? ledData[variantSel.value] : ledData;
       var cell = data[catSel.value];
       var catLabel = cats.find(function (c) { return c.key === catSel.value; }).label;
       nameEl.textContent = optic.code + " — " + optic.name + " · " + catLabel;
@@ -218,12 +295,15 @@
       limitEl.textContent = cell.limit.toLocaleString("en-AU");
     }
 
-    opticSel.addEventListener("change", function () { updateLedOptions(); render(); });
-    if (sizeSel) sizeSel.addEventListener("change", function () { updateLedOptions(); render(); });
-    if (ledSel) ledSel.addEventListener("change", render);
+    if (genSel) genSel.addEventListener("change", function () { updateOpticOptions(); updateLedOptions(); updateVariantOptions(); render(); });
+    opticSel.addEventListener("change", function () { updateLedOptions(); updateVariantOptions(); render(); });
+    if (sizeSel) sizeSel.addEventListener("change", function () { updateLedOptions(); updateVariantOptions(); render(); });
+    if (ledSel) ledSel.addEventListener("change", function () { updateVariantOptions(); render(); });
     if (variantSel) variantSel.addEventListener("change", render);
     catSel.addEventListener("change", render);
+    updateOpticOptions();
     updateLedOptions();
+    updateVariantOptions();
     render();
   }
 
@@ -793,7 +873,13 @@
     var isDark = !!p.backlightControl;
     var mutedColor = isDark ? "var(--text-muted-on-dark)" : "var(--text-muted)";
     var sectionClass = isDark ? "section--dark" : "section--surface";
-    var hasDist = p.distributions && p.distributions.length && !p.hideDistributionsSection;
+    // A product with more than one module generation (p.dgiGenerationVariants,
+    // e.g. R-Line/S-Line Gen 1 vs Gen 2) tags each distribution entry with a
+    // `generation`. This general gallery (unlike the DGI widget, which has
+    // its own generation selector) only ever shows the current/default
+    // generation — Gen 1 stays reachable through the glare widget only.
+    var galleryDists = (p.distributions || []).filter(function (d) { return d.generation !== "gen1"; });
+    var hasDist = galleryDists.length && !p.hideDistributionsSection;
     function distCard(d) {
       return (
         '<div class="dist-card">' +
@@ -804,12 +890,12 @@
         '</div>'
       );
     }
-    var hasGroups = hasDist && p.distributions.some(function (d) { return d.group; });
+    var hasGroups = hasDist && galleryDists.some(function (d) { return d.group; });
     var distGrid;
     if (hasGroups) {
       var groupOrder = [];
       var groupMap = {};
-      p.distributions.forEach(function (d) {
+      galleryDists.forEach(function (d) {
         var g = d.group || "";
         if (!groupMap[g]) { groupMap[g] = []; groupOrder.push(g); }
         groupMap[g].push(d);
@@ -825,7 +911,7 @@
         );
       }).join("");
     } else if (hasDist) {
-      distGrid = '<div class="dist-grid">' + p.distributions.map(distCard).join("") + '</div>';
+      distGrid = '<div class="dist-grid">' + galleryDists.map(distCard).join("") + '</div>';
     }
     var hasDgi = hasDist && p.distributions.some(function (d) { return d.dgi; });
     var distBlock = hasDist ? (
@@ -914,7 +1000,7 @@
     var ulorBadge = (p.badges || []).find(function (b) { return /ULOR/i.test(b.label); });
     var stats = [
       range ? range + " mounting range" : null,
-      p.statBandLabel ? p.statBandLabel : (p.distributions ? (p.statDistributionCount || p.distributions.length) + " optical distributions" : null),
+      p.statBandLabel ? p.statBandLabel : (p.distributions ? (p.statDistributionCount || (p.distributions.filter(function (d) { return d.generation !== "gen1"; })).length) + " optical distributions" : null),
       ipBadge ? ipBadge.label : null,
       ikBadge ? ikBadge.label : null,
       ulorBadge ? ulorBadge.label : null,

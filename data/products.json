@@ -3337,7 +3337,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".2SA2",
@@ -3412,7 +3413,8 @@
                 "note": "IES file not available"
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".2SA4",
@@ -3521,7 +3523,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".2SQ1",
@@ -3630,7 +3633,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".2S2S",
@@ -3739,7 +3743,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".AY",
@@ -3848,7 +3853,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".HN",
@@ -3957,7 +3963,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A2R3",
@@ -4066,7 +4073,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A2A2",
@@ -4175,7 +4183,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A4A2",
@@ -4284,7 +4293,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".NR",
@@ -4365,7 +4375,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A4A4",
@@ -4474,6 +4485,494 @@
                 }
               }
             }
+          },
+          "generation": "gen2"
+        },
+        {
+          "code": ".AY",
+          "name": "Asymmetric",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 32325,
+                "limit": 35000,
+                "candela": {
+                  "actual": 631.1,
+                  "limit": 976.3
+                }
+              },
+              "PR10": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 32325,
+                "limit": 40000,
+                "candela": {
+                  "actual": 631.1,
+                  "limit": 976.3
+                }
+              },
+              "LR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 32325,
+                "limit": 42000,
+                "candela": {
+                  "actual": 631.1,
+                  "limit": 976.3
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 42182,
+                "limit": 50000,
+                "candela": {
+                  "actual": 823.5,
+                  "limit": 1274.0
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 60580,
+                "candela": {
+                  "actual": 1182.7,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 32371,
+                "limit": 35000,
+                "candela": {
+                  "actual": 180.2,
+                  "limit": 946.6
+                }
+              },
+              "PR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 32371,
+                "limit": 40000,
+                "candela": {
+                  "actual": 180.2,
+                  "limit": 946.6
+                }
+              },
+              "LR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 32371,
+                "limit": 42000,
+                "candela": {
+                  "actual": 180.2,
+                  "limit": 946.6
+                }
+              },
+              "LR10": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 46325,
+                "limit": 50000,
+                "candela": {
+                  "actual": 257.8,
+                  "limit": 1354.7
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 46325,
+                "candela": {
+                  "actual": 257.8,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".AY2",
+          "name": "Asymmetric 2 (NCP)",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 30994,
+                "limit": 35000,
+                "candela": {
+                  "actual": 757.8,
+                  "limit": 896.2
+                }
+              },
+              "PR10": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 30994,
+                "limit": 40000,
+                "candela": {
+                  "actual": 757.8,
+                  "limit": 896.2
+                }
+              },
+              "LR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 40088,
+                "limit": 42000,
+                "candela": {
+                  "actual": 980.2,
+                  "limit": 1159.2
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 40088,
+                "limit": 50000,
+                "candela": {
+                  "actual": 980.2,
+                  "limit": 1159.2
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 56634,
+                "candela": {
+                  "actual": 1384.7,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".FW",
+          "name": "Forward (NCP)",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 34719,
+                "limit": 35000,
+                "candela": {
+                  "actual": 792.6,
+                  "limit": 970.6
+                }
+              },
+              "PR10": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 34719,
+                "limit": 40000,
+                "candela": {
+                  "actual": 792.6,
+                  "limit": 970.6
+                }
+              },
+              "LR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 34719,
+                "limit": 42000,
+                "candela": {
+                  "actual": 792.6,
+                  "limit": 970.6
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 45439,
+                "limit": 50000,
+                "candela": {
+                  "actual": 1037.4,
+                  "limit": 1270.3
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 65381,
+                "candela": {
+                  "actual": 1492.6,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".HA",
+          "name": "High beam asymmetric",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "note": "No compliant outputs"
+              },
+              "PR10": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 38372,
+                "limit": 40000,
+                "candela": {
+                  "actual": 728.7,
+                  "limit": 849.8
+                }
+              },
+              "LR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 38372,
+                "limit": 42000,
+                "candela": {
+                  "actual": 728.7,
+                  "limit": 849.8
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 49751,
+                "limit": 50000,
+                "candela": {
+                  "actual": 944.8,
+                  "limit": 1101.8
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 70640,
+                "candela": {
+                  "actual": 1341.5,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".HN",
+          "name": "High beam long and narrow",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 27275,
+                "limit": 35000,
+                "candela": {
+                  "actual": 543.4,
+                  "limit": 995.8
+                }
+              },
+              "PR10": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38723,
+                "limit": 40000,
+                "candela": {
+                  "actual": 771.5,
+                  "limit": 1413.7
+                }
+              },
+              "LR6": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38723,
+                "limit": 42000,
+                "candela": {
+                  "actual": 771.5,
+                  "limit": 1413.7
+                }
+              },
+              "LR10": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38723,
+                "limit": 50000,
+                "candela": {
+                  "actual": 771.5,
+                  "limit": 1413.7
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38723,
+                "candela": {
+                  "actual": 771.5,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 31373,
+                "limit": 35000,
+                "candela": {
+                  "actual": 167.5,
+                  "limit": 902.3
+                }
+              },
+              "PR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 31373,
+                "limit": 40000,
+                "candela": {
+                  "actual": 167.5,
+                  "limit": 902.3
+                }
+              },
+              "LR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 31373,
+                "limit": 42000,
+                "candela": {
+                  "actual": 167.5,
+                  "limit": 902.3
+                }
+              },
+              "LR10": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 44872,
+                "limit": 50000,
+                "candela": {
+                  "actual": 239.6,
+                  "limit": 1290.6
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 44872,
+                "candela": {
+                  "actual": 239.6,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".NR",
+          "name": "Long and narrow",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "note": "No compliant outputs"
+              },
+              "PR10": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 35394,
+                "limit": 40000,
+                "candela": {
+                  "actual": 801.3,
+                  "limit": 965.9
+                }
+              },
+              "LR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 35394,
+                "limit": 42000,
+                "candela": {
+                  "actual": 801.3,
+                  "limit": 965.9
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 46323,
+                "limit": 50000,
+                "candela": {
+                  "actual": 1048.7,
+                  "limit": 1264.1
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 66652,
+                "candela": {
+                  "actual": 1509.0,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "32W",
+                "status": "DGI LIMITED",
+                "dgi": 30522,
+                "limit": 35000,
+                "candela": {
+                  "actual": 277.7,
+                  "limit": 735.7
+                }
+              },
+              "PR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 39879,
+                "limit": 40000,
+                "candela": {
+                  "actual": 362.8,
+                  "limit": 961.2
+                }
+              },
+              "LR6": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 39879,
+                "limit": 42000,
+                "candela": {
+                  "actual": 362.8,
+                  "limit": 961.2
+                }
+              },
+              "LR10": {
+                "w": "43W",
+                "status": "DGI LIMITED",
+                "dgi": 39879,
+                "limit": 50000,
+                "candela": {
+                  "actual": 362.8,
+                  "limit": 961.2
+                }
+              },
+              "PA": {
+                "w": "66W",
+                "status": "MAX AVAILABLE",
+                "dgi": 56698,
+                "candela": {
+                  "actual": 515.8,
+                  "limit": 3500.0
+                }
+              }
+            }
           }
         }
       ],
@@ -4530,17 +5029,39 @@
           "meta": ""
         }
       },
-      "dgiVariants": [
+      "dgiVariants": {
+        "gen2": [
+          {
+            "key": "standard",
+            "label": "Standard lens (acrylic/PC, IK06–IK08)"
+          },
+          {
+            "key": "glass",
+            "label": "Tempered glass lens (.G option, IK10)"
+          }
+        ],
+        "gen1": [
+          {
+            "key": "standard",
+            "label": "No cover (acrylic lens only)"
+          },
+          {
+            "key": "glass",
+            "label": "PMMA protective cover"
+          }
+        ]
+      },
+      "dgiPaCategory": true,
+      "dgiGenerationVariants": [
         {
-          "key": "standard",
-          "label": "Standard lens (acrylic/PC, IK06–IK08)"
+          "key": "gen2",
+          "label": "Generation 2 (current)"
         },
         {
-          "key": "glass",
-          "label": "Tempered glass lens (.G option, IK10)"
+          "key": "gen1",
+          "label": "Generation 1 (legacy module — AY/FW optics, car park applications)"
         }
-      ],
-      "dgiPaCategory": true
+      ]
     },
     {
       "code": "SLI",
@@ -4888,7 +5409,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".R3",
@@ -5103,7 +5625,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".2S",
@@ -5318,7 +5841,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".AY",
@@ -5429,7 +5953,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".HN",
@@ -5540,7 +6065,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".5R",
@@ -5583,7 +6109,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A2",
@@ -5798,7 +6325,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".R2",
@@ -5945,7 +6473,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".NR",
@@ -6056,7 +6585,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".A4",
@@ -6271,7 +6801,8 @@
                 }
               }
             }
-          }
+          },
+          "generation": "gen2"
         },
         {
           "code": ".HA",
@@ -6348,6 +6879,559 @@
                 }
               }
             }
+          },
+          "generation": "gen2"
+        },
+        {
+          "code": ".AY",
+          "name": "Asymmetric",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 26104,
+                "limit": 35000,
+                "candela": {
+                  "actual": 383.2,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 37333,
+                "limit": 40000,
+                "candela": {
+                  "actual": 548.1,
+                  "limit": 848.0
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 37333,
+                "limit": 42000,
+                "candela": {
+                  "actual": 548.1,
+                  "limit": 848.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 37333,
+                "limit": 50000,
+                "candela": {
+                  "actual": 548.1,
+                  "limit": 848.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 37333,
+                "candela": {
+                  "actual": 548.1,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19499,
+                "limit": 35000,
+                "candela": {
+                  "actual": 157.7,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19499,
+                "limit": 40000,
+                "candela": {
+                  "actual": 157.7,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19499,
+                "limit": 42000,
+                "candela": {
+                  "actual": 157.7,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19499,
+                "limit": 50000,
+                "candela": {
+                  "actual": 157.7,
+                  "limit": 720.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19499,
+                "candela": {
+                  "actual": 157.7,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".AY2",
+          "name": "Asymmetric 2 (NCP)",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 34897,
+                "limit": 35000,
+                "candela": {
+                  "actual": 641.7,
+                  "limit": 758.9
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 34897,
+                "limit": 40000,
+                "candela": {
+                  "actual": 641.7,
+                  "limit": 758.9
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 34897,
+                "limit": 42000,
+                "candela": {
+                  "actual": 641.7,
+                  "limit": 758.9
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 34897,
+                "limit": 50000,
+                "candela": {
+                  "actual": 641.7,
+                  "limit": 758.9
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 34897,
+                "candela": {
+                  "actual": 641.7,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".FW",
+          "name": "Forward (NCP)",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 27312,
+                "limit": 35000,
+                "candela": {
+                  "actual": 468.9,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38486,
+                "limit": 40000,
+                "candela": {
+                  "actual": 660.8,
+                  "limit": 809.1
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38486,
+                "limit": 42000,
+                "candela": {
+                  "actual": 660.8,
+                  "limit": 809.1
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38486,
+                "limit": 50000,
+                "candela": {
+                  "actual": 660.8,
+                  "limit": 809.1
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 38486,
+                "candela": {
+                  "actual": 660.8,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".HA",
+          "name": "High beam asymmetric",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29256,
+                "limit": 35000,
+                "candela": {
+                  "actual": 612.9,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29256,
+                "limit": 40000,
+                "candela": {
+                  "actual": 612.9,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29256,
+                "limit": 42000,
+                "candela": {
+                  "actual": 612.9,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29256,
+                "limit": 50000,
+                "candela": {
+                  "actual": 612.9,
+                  "limit": 720.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 41241,
+                "candela": {
+                  "actual": 864.0,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28318,
+                "limit": 35000,
+                "candela": {
+                  "actual": 573.7,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28318,
+                "limit": 40000,
+                "candela": {
+                  "actual": 573.7,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28318,
+                "limit": 42000,
+                "candela": {
+                  "actual": 573.7,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28318,
+                "limit": 50000,
+                "candela": {
+                  "actual": 573.7,
+                  "limit": 720.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28318,
+                "candela": {
+                  "actual": 573.7,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".HN",
+          "name": "High beam long and narrow",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28216,
+                "limit": 35000,
+                "candela": {
+                  "actual": 357.1,
+                  "limit": 797.6
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28216,
+                "limit": 40000,
+                "candela": {
+                  "actual": 357.1,
+                  "limit": 797.6
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28216,
+                "limit": 42000,
+                "candela": {
+                  "actual": 357.1,
+                  "limit": 797.6
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28216,
+                "limit": 50000,
+                "candela": {
+                  "actual": 357.1,
+                  "limit": 797.6
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 28216,
+                "candela": {
+                  "actual": 357.1,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19917,
+                "limit": 35000,
+                "candela": {
+                  "actual": 157.9,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19917,
+                "limit": 40000,
+                "candela": {
+                  "actual": 157.9,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19917,
+                "limit": 42000,
+                "candela": {
+                  "actual": 157.9,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19917,
+                "limit": 50000,
+                "candela": {
+                  "actual": 157.9,
+                  "limit": 720.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 19917,
+                "candela": {
+                  "actual": 157.9,
+                  "limit": 3500.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "code": ".NR",
+          "name": "Long and narrow",
+          "generation": "gen1",
+          "dgi": {
+            "standard": {
+              "PR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29680,
+                "limit": 35000,
+                "candela": {
+                  "actual": 505.3,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29680,
+                "limit": 40000,
+                "candela": {
+                  "actual": 505.3,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "24W",
+                "status": "DGI LIMITED",
+                "dgi": 29680,
+                "limit": 42000,
+                "candela": {
+                  "actual": 505.3,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 42512,
+                "limit": 50000,
+                "candela": {
+                  "actual": 723.8,
+                  "limit": 872.5
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 42512,
+                "candela": {
+                  "actual": 723.8,
+                  "limit": 3500.0
+                }
+              }
+            },
+            "glass": {
+              "PR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 23626,
+                "limit": 35000,
+                "candela": {
+                  "actual": 371.9,
+                  "limit": 720.0
+                }
+              },
+              "PR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 23626,
+                "limit": 40000,
+                "candela": {
+                  "actual": 371.9,
+                  "limit": 720.0
+                }
+              },
+              "LR6": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 23626,
+                "limit": 42000,
+                "candela": {
+                  "actual": 371.9,
+                  "limit": 720.0
+                }
+              },
+              "LR10": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 23626,
+                "limit": 50000,
+                "candela": {
+                  "actual": 371.9,
+                  "limit": 720.0
+                }
+              },
+              "PA": {
+                "w": "34W",
+                "status": "MAX AVAILABLE",
+                "dgi": 23626,
+                "candela": {
+                  "actual": 371.9,
+                  "limit": 3500.0
+                }
+              }
+            }
           }
         }
       ],
@@ -6404,27 +7488,51 @@
           "meta": ""
         }
       },
-      "dgiVariants": [
+      "dgiVariants": {
+        "gen2": [
+          {
+            "key": "standard",
+            "label": "Standard lens (acrylic/PC, IK06–IK08)"
+          },
+          {
+            "key": "glass",
+            "label": "Tempered glass lens (.G option, IK10)"
+          }
+        ],
+        "gen1": [
+          {
+            "key": "standard",
+            "label": "No cover (acrylic lens only)"
+          },
+          {
+            "key": "glass",
+            "label": "PMMA protective cover"
+          }
+        ]
+      },
+      "dgiLedVariants": {
+        "gen2": [
+          {
+            "key": "standard",
+            "label": "Standard LED/driver"
+          },
+          {
+            "key": "he",
+            "label": "High Efficiency (.HE)"
+          }
+        ]
+      },
+      "dgiPaCategory": true,
+      "dgiGenerationVariants": [
         {
-          "key": "standard",
-          "label": "Standard lens (acrylic/PC, IK06–IK08)"
+          "key": "gen2",
+          "label": "Generation 2 (current)"
         },
         {
-          "key": "glass",
-          "label": "Tempered glass lens (.G option, IK10)"
+          "key": "gen1",
+          "label": "Generation 1 (legacy module — AY/FW optics, car park applications)"
         }
-      ],
-      "dgiLedVariants": [
-        {
-          "key": "standard",
-          "label": "Standard LED/driver"
-        },
-        {
-          "key": "he",
-          "label": "High Efficiency (.HE)"
-        }
-      ],
-      "dgiPaCategory": true
+      ]
     },
     {
       "code": "FTS",
